@@ -1,0 +1,41 @@
+{
+    "name": "da1shiq/dynamic-qris",
+    "description": "Convert static QRIS to dynamic QRIS, generate and validate QRIS payloads",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Da1shiq\\DynamicQris\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Da1shiq\\DynamicQris\\Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "php": "^8.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "orchestra/testbench": "^9.0"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Da1shiq\\DynamicQris\\Laravel\\QrisServiceProvider"
+            ],
+            "aliases": {
+                "Qris": "Da1shiq\\DynamicQris\\Laravel\\QrisFacade"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
