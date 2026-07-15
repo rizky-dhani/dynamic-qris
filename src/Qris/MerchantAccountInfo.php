@@ -20,6 +20,7 @@ final readonly class MerchantAccountInfo
         public string $merchantId,
         public ?string $terminalId = null,
         public ?string $merchantCriteria = null,
+        public ?string $tag = null,
         public array $rawChildren = [],
     ) {}
 
@@ -28,7 +29,7 @@ final readonly class MerchantAccountInfo
      *
      * @param Element[] $children
      */
-    public static function fromElements(array $children): self
+    public static function fromElements(array $children, ?string $tag = null): self
     {
         $guid = '';
         $merchantId = '';
@@ -50,6 +51,7 @@ final readonly class MerchantAccountInfo
             merchantId: $merchantId,
             terminalId: $terminalId,
             merchantCriteria: $merchantCriteria,
+            tag: $tag,
             rawChildren: $children,
         );
     }

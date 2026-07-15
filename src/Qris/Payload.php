@@ -66,7 +66,7 @@ final class Payload
         foreach ($this->merchantAccounts as $account) {
             $accountElements = $this->buildMerchantAccountElements($account);
             $accountValue = Serializer::serialize($accountElements);
-            $elements[] = new Element('26', $accountValue, $accountElements);
+            $elements[] = new Element($account->tag ?? '26', $accountValue, $accountElements);
         }
 
         // Tag 52: Merchant Category Code
@@ -127,7 +127,9 @@ final class Payload
     {
         $elements = [];
         $elements[] = new Element('00', $account->guid);
-        $elements[] = new Element('01', $account->merchantId);
+        if ($account->merchantId !== '') {
+            $elements[] = new Element('01', $account->merchantId);
+        }
 
         if ($account->terminalId !== null) {
             $elements[] = new Element('02', $account->terminalId);
